@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nimbus Futsal Legends - 2026 Roster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy:        #020b1a;
+            --navy-mid:    #071628;
+            --navy-card:   #0b1f38;
+            --navy-light:  #122845;
+            --gold:        #c9a84c;
+            --gold-bright: #f0c040;
+            --gold-light:  #f7dd8a;
+            --silver:      #b8cce0;
+            --white:       #ffffff;
+            --muted:       #6b8aaa;
+            --green-stat:  #27ae60;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--navy);
+            color: var(--white);
+            min-height: 100vh;
+            padding: 0 0 4rem;
+            font-family: 'Barlow', sans-serif;
+            background-image:
+                radial-gradient(ellipse 80% 40% at 50% -5%, #0d2a4a 0%, transparent 70%),
+                repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.025) 60px, rgba(201,168,76,0.025) 61px),
+                repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.025) 60px, rgba(201,168,76,0.025) 61px);
+        }
+
+        /* TOP STRIPE */
+        .top-stripe {
+            height: 5px;
+            background: linear-gradient(90deg, var(--navy-mid), var(--gold) 30%, var(--gold-bright) 50%, var(--gold) 70%, var(--navy-mid));
+        }
+
+        /* HEADER */
+        header { text-align: center; padding: 3rem 2rem 2.5rem; }
+        .logo-wrap { display: flex; align-items: center; justify-content: center; gap: 28px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+        .trophy-svg { width: 72px; height: 72px; filter: drop-shadow(0 0 12px rgba(201,168,76,0.7)); }
+        .header-text-block { text-align: center; }
+        .wc-eyebrow { font-family: 'Bebas Neue', sans-serif; font-size: 0.85rem; letter-spacing: 6px; color: var(--gold); margin-bottom: 4px; }
+        header h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 6vw, 4.8rem); letter-spacing: 4px; color: var(--white); text-shadow: 0 0 30px rgba(201,168,76,0.4); line-height: 1; }
+        header h1 .gold { color: var(--gold-bright); }
+        .header-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+        .gold-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0.8rem auto 0; max-width: 340px; }
+        .gold-divider::before, .gold-divider::after { content: ''; flex: 1; height: 1px; }
+        .gold-divider::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+        .gold-divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+        .gold-divider i { color: var(--gold); font-size: 0.9rem; }
+
+        /* SECTION TITLE */
+        .section-title { text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 4px; color: var(--gold-bright); text-shadow: 0 0 14px rgba(240,192,64,0.35); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 12px; }
+
+        /* COUNTDOWN BANNER */
+        .next-session-banner {
+            max-width: 740px; margin: 0 auto 3rem;
+            background: linear-gradient(135deg, var(--navy-card), #0e2040);
+            border: 1.5px solid var(--gold); border-radius: 16px; padding: 1.4rem 2rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+            box-shadow: 0 0 30px rgba(201,168,76,0.15), inset 0 0 40px rgba(201,168,76,0.04);
+            position: relative; overflow: hidden;
+        }
+        .next-session-banner::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(201,168,76,0.03) 12px, rgba(201,168,76,0.03) 13px); pointer-events: none; }
+        .banner-left { display: flex; align-items: center; gap: 16px; position: relative; }
+        .banner-icon { width: 52px; height: 52px; background: linear-gradient(135deg, var(--gold), var(--gold-bright)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--navy); font-size: 1.4rem; box-shadow: 0 0 16px rgba(201,168,76,0.5); flex-shrink: 0; }
+        .banner-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 3px; color: var(--muted); margin-bottom: 4px; }
+        .banner-date { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; letter-spacing: 2px; color: var(--white); position: relative; }
+        .banner-date .gold { color: var(--gold-bright); }
+        .countdown-box { display: flex; gap: 8px; position: relative; }
+        .cd-unit { text-align: center; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.3); border-radius: 10px; padding: 8px 14px; min-width: 56px; }
+        .cd-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; color: var(--gold-bright); display: block; line-height: 1; letter-spacing: 1px; }
+        .cd-label { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+
+        /* SCHEDULE */
+        .schedule-wrapper { max-width: 960px; margin: 0 auto 4.5rem; padding: 0 2rem; }
+        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+        .session-card { background: var(--navy-card); border: 1px solid rgba(201,168,76,0.2); border-radius: 12px; padding: 0.9rem 0.75rem; text-align: center; transition: border-color 0.25s, transform 0.2s; position: relative; overflow: hidden; cursor: pointer; }
+        .session-card.past { opacity: 0.38; filter: grayscale(0.4); }
+        .session-card.next { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,168,76,0.25); background: linear-gradient(145deg, var(--navy-card), #122040); }
+        .session-card.next::before { content: 'NEXT'; position: absolute; top: 7px; right: 7px; font-size: 0.55rem; font-weight: 700; letter-spacing: 1.5px; color: var(--navy); background: var(--gold-bright); padding: 2px 6px; border-radius: 5px; }
+        .session-card:hover { border-color: rgba(201,168,76,0.8); transform: translateY(-3px); }
+        .session-num { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 3px; }
+        .session-day { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px; color: var(--gold-bright); }
+        .session-date-str { font-size: 0.78rem; color: var(--silver); margin: 2px 0 6px; font-family: 'Barlow Condensed', sans-serif; }
+        .session-time { font-size: 0.7rem; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+        /* ATTENDANCE & SQUADS BOXES */
+        .attendance-wrapper { max-width: 740px; margin: 0 auto 4.5rem; padding: 0 2rem; }
+        .attendance-box { background: var(--navy-card); border: 1px solid rgba(201,168,76,0.3); border-radius: 18px; padding: 2rem; box-shadow: 0 0 30px rgba(0,0,0,0.4); }
+        .attendance-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px; }
+        .attendance-header h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 1px; color: var(--gold-bright); display: flex; align-items: center; gap: 8px; }
+        .session-select-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+        .session-select { background: var(--navy-light); color: var(--white); border: 1px solid rgba(201,168,76,0.35); border-radius: 8px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; outline: none; font-family: 'Barlow Condensed', sans-serif; }
+        .session-select:focus { border-color: var(--gold); }
+        
+        .player-checklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-bottom: 1.5rem; }
+        .player-check-item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 9px 12px; cursor: pointer; transition: background 0.2s, border-color 0.2s; user-select: none; }
+        .player-check-item:hover { background: rgba(201,168,76,0.07); border-color: rgba(201,168,76,0.3); }
+        .player-check-item.checked { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+        .check-box { width: 20px; height: 20px; border: 1.5px solid rgba(201,168,76,0.4); border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
+        .player-check-item.checked .check-box { background: var(--gold-bright); border-color: var(--gold-bright); }
+        .check-box i { font-size: 0.7rem; color: var(--navy); display: none; }
+        .player-check-item.checked .check-box i { display: block; }
+        .check-name { font-size: 0.86rem; color: var(--white); font-weight: 500; }
+        .check-pos { font-size: 0.68rem; color: var(--navy); margin-left: auto; background: var(--gold); padding: 2px 7px; border-radius: 5px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 1px; }
+        .attendance-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .attendance-count { font-size: 0.9rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; }
+        .attendance-count span { color: var(--gold-bright); font-weight: 700; font-size: 1.2rem; }
+        .save-btn { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); border: none; color: var(--navy); padding: 9px 22px; border-radius: 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s, transform 0.1s; }
+        .save-btn:hover { opacity: 0.9; transform: scale(1.02); }
+        .save-btn:active { transform: scale(0.98); }
+        .save-msg { font-size: 0.8rem; color: var(--green-stat); opacity: 0; transition: opacity 0.4s; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; }
+        .save-msg.show { opacity: 1; }
+        
+        .attendance-stats-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin: 1.5rem 0 0.9rem; border-top: 1px solid rgba(201,168,76,0.15); padding-top: 1.2rem; }
+        .att-stat-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .att-name { font-size: 0.82rem; color: var(--silver); min-width: 162px; }
+        .att-bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+        .att-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); border-radius: 4px; transition: width 0.5s ease; }
+        .att-pct { font-size: 0.75rem; color: var(--muted); min-width: 36px; text-align: right; font-family: 'Barlow Condensed', sans-serif; }
+
+        /* SQUAD GENERATOR SPECIFICS */
+        .squad-teams-container { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .team-col { flex: 1; min-width: 250px; background: rgba(0,0,0,0.25); border: 1px solid rgba(201,168,76,0.2); border-radius: 12px; padding: 1.5rem; }
+        .team-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold-bright); text-align: center; margin-bottom: 1.2rem; letter-spacing: 2px; text-shadow: 0 0 10px rgba(240,192,64,0.3); }
+        .team-player-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .team-player-item { background: rgba(255,255,255,0.05); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.05); }
+        .team-player-pos { color: var(--navy); background: var(--gold); padding: 2px 6px; border-radius: 4px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 1px; }
+        .locked-badge { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--green-stat); font-size: 0.85rem; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; background: rgba(39, 174, 96, 0.1); padding: 8px; border-radius: 8px; border: 1px solid rgba(39, 174, 96, 0.3); }
+
+        /* ROSTER GRID */
+        .roster-wrapper { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2.5rem; }
+
+        /* FLIP CARD FIXES */
+        .card { background: transparent; width: 100%; height: 490px; perspective: 1000px; }
+        .card-inner { 
+            position: relative; width: 100%; height: 100%; text-align: center; 
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1); 
+            transform-style: preserve-3d; -webkit-transform-style: preserve-3d; 
+            border-radius: 20px; 
+        }
+        .card:hover .card-inner { transform: rotateY(180deg); }
+        
+        .card-front, .card-back { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            backface-visibility: hidden; -webkit-backface-visibility: hidden; 
+            border-radius: 20px; padding: 1.8rem 1.5rem; display: flex; flex-direction: column; 
+            border: 1.5px solid rgba(201,168,76,0.4); 
+        }
+
+        /* CARD FRONT */
+        .card-front {
+            background: linear-gradient(160deg, var(--navy-card) 0%, #091e36 100%);
+            justify-content: center; align-items: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5), inset 0 0 30px rgba(201,168,76,0.05);
+            overflow: hidden;
+            z-index: 2; /* Ensures front is layered properly */
+            transform: rotateY(0deg); /* Explicit orientation */
+        }
+        .card-front::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle 65px at 50% 50%, transparent 63px, rgba(201,168,76,0.05) 64px, transparent 65px), repeating-linear-gradient(90deg, transparent, transparent 29%, rgba(201,168,76,0.03) 29%, rgba(201,168,76,0.03) 30%); pointer-events: none; border-radius: 20px; z-index: 0; }
+        .player-img-container { width: 145px; height: 145px; border-radius: 50%; margin-bottom: 1.1rem; border: 3px solid var(--gold); overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 0 6px rgba(201,168,76,0.12), 0 0 20px rgba(201,168,76,0.3); position: relative; z-index: 1; flex-shrink: 0; }
+        .player-img { width: 100%; height: 100%; object-fit: cover; }
+        .player-number { position: absolute; top: 18px; right: 22px; font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold-bright); text-shadow: 0 0 8px rgba(240,192,64,0.6); z-index: 2; }
+        .player-position-badge { position: absolute; top: 18px; left: 22px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; color: var(--navy); background: var(--gold); padding: 4px 10px; border-radius: 6px; z-index: 2; }
+        .player-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: 2px; color: var(--white); margin-bottom: 0.4rem; line-height: 1.1; position: relative; z-index: 1; }
+        .player-role { color: var(--muted); font-size: 0.88rem; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; position: relative; z-index: 1; }
+
+        /* CARD BACK */
+        .card-back { 
+            background: linear-gradient(160deg, #0e2342 0%, var(--navy-card) 100%); 
+            transform: rotateY(180deg); 
+            justify-content: flex-start; text-align: left; border-color: var(--gold); 
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5); 
+        }
+        .card-back-header { font-family: 'Bebas Neue', sans-serif; color: var(--gold-bright); margin-bottom: 0.75rem; text-align: center; border-bottom: 1px solid rgba(201,168,76,0.2); padding-bottom: 0.6rem; font-size: 1.2rem; letter-spacing: 3px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-shrink: 0; }
+        .banter-text { font-style: italic; color: var(--muted); font-size: 0.82rem; text-align: center; line-height: 1.55; padding: 0 4px; flex-shrink: 0; margin-bottom: 0.9rem; min-height: 3.8em; display: flex; align-items: center; justify-content: center; }
+
+        /* STATS */
+        .stats-container { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+        .stat-row { display: flex; flex-direction: column; gap: 5px; }
+        .stat-label-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .stat-label { display: flex; align-items: center; gap: 7px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; color: var(--silver); white-space: nowrap; text-transform: uppercase; }
+        .stat-label i { color: var(--gold); width: 15px; text-align: center; font-size: 0.8rem; flex-shrink: 0; }
+        .stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 1px; color: var(--gold-bright); min-width: 44px; text-align: right; }
+        .stat-bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+        .stat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); border-radius: 4px; box-shadow: 0 0 8px rgba(201,168,76,0.4); }
+
+        /* GK THEME */
+        .gk .card-front, .gk .card-back { border-color: #4aa8e8; box-shadow: 0 0 20px rgba(74,168,232,0.15), 0 12px 35px rgba(0,0,0,0.5); }
+        .gk .player-number { color: #6ec6f5; text-shadow: 0 0 8px rgba(110,198,245,0.6); }
+        .gk .card-back-header { color: #6ec6f5; }
+        .gk .player-img-container { border-color: #4aa8e8; box-shadow: 0 0 0 6px rgba(74,168,232,0.12), 0 0 20px rgba(74,168,232,0.3); }
+        .gk .player-position-badge { background: #4aa8e8; }
+        .gk .stat-bar-fill { background: linear-gradient(90deg, #4aa8e8, #6ec6f5); box-shadow: 0 0 8px rgba(74,168,232,0.5); }
+        .gk .stat-label i { color: #6ec6f5; }
+        .gk .stat-value { color: #6ec6f5; }
+
+        /* LEGEND GK THEME */
+        .gk-legend .card-front, .gk-legend .card-back { border: 2px solid var(--gold-bright); background: linear-gradient(160deg, #1a1400, #0b1525 50%, #1a1000); box-shadow: 0 0 35px rgba(240,192,64,0.25), 0 12px 35px rgba(0,0,0,0.5); }
+        .gk-legend .player-number { font-size: 2.2rem; color: var(--gold-bright); text-shadow: 0 0 15px var(--gold-bright); }
+        .gk-legend .card-back-header { color: var(--gold-bright); border-bottom-color: rgba(240,192,64,0.3); }
+        .gk-legend .player-img-container { border: 3px solid var(--gold-bright); box-shadow: 0 0 0 6px rgba(240,192,64,0.15), 0 0 25px rgba(240,192,64,0.4); }
+        .gk-legend .banter-text { color: #f7dd8a; }
+        .gk-legend .stat-value { color: var(--gold-bright); }
+        .gk-legend .player-position-badge { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--navy); font-weight: 700; }
+
+        /* FOOTER */
+        footer { text-align: center; margin-top: 4rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; padding: 0 2rem 2rem; }
+        footer .gold { color: var(--gold); }
+        .bottom-stripe { height: 4px; background: linear-gradient(90deg, var(--navy-mid), var(--gold) 30%, var(--gold-bright) 50%, var(--gold) 70%, var(--navy-mid)); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<header>
+    <div class="logo-wrap">
+        <svg class="trophy-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9a84c"/><stop offset="50%" stop-color="#f0c040"/><stop offset="100%" stop-color="#c9a84c"/></linearGradient></defs>
+            <path d="M28 12 h24 v20 c0 14-8 22-12 24 c-4-2-12-10-12-24 Z" fill="url(#tg1)"/>
+            <path d="M28 16 c-6 0-10 4-10 10 c0 6 4 10 10 10" stroke="url(#tg1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M52 16 c6 0 10 4 10 10 c0 6-4 10-10 10" stroke="url(#tg1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="37" y="56" width="6" height="10" fill="url(#tg1)" rx="2"/>
+            <rect x="28" y="66" width="24" height="5" fill="url(#tg1)" rx="3"/>
+            <path d="M33 17 c2-2 6-3 9-1" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="header-text-block">
+            <div class="wc-eyebrow">⬡ Corporate Futsal Championship ⬡</div>
+            <h1>NIMBUS <span class="gold">FUTSAL</span> LEGENDS</h1>
+            <div class="header-sub">Corporate Division &nbsp;·&nbsp; 2026 Roster</div>
+        </div>
+        <svg class="trophy-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9a84c"/><stop offset="50%" stop-color="#f0c040"/><stop offset="100%" stop-color="#c9a84c"/></linearGradient></defs>
+            <path d="M28 12 h24 v20 c0 14-8 22-12 24 c-4-2-12-10-12-24 Z" fill="url(#tg2)"/>
+            <path d="M28 16 c-6 0-10 4-10 10 c0 6 4 10 10 10" stroke="url(#tg2)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M52 16 c6 0 10 4 10 10 c0 6-4 10-10 10" stroke="url(#tg2)" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="37" y="56" width="6" height="10" fill="url(#tg2)" rx="2"/>
+            <rect x="28" y="66" width="24" height="5" fill="url(#tg2)" rx="3"/>
+            <path d="M33 17 c2-2 6-3 9-1" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <div class="gold-divider"><i class="fa-solid fa-futbol"></i></div>
+</header>
+
+<div style="padding:0 2rem">
+<div class="next-session-banner">
+    <div class="banner-left">
+        <div class="banner-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <div>
+            <div class="banner-title">Next Session</div>
+            <div class="banner-date" id="next-session-date">Loading...</div>
+        </div>
+    </div>
+    <div class="countdown-box">
+        <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Days</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-hrs">--</span><span class="cd-label">Hrs</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-min">--</span><span class="cd-label">Min</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-sec">--</span><span class="cd-label">Sec</span></div>
+    </div>
+</div>
+</div>
+
+<div class="schedule-wrapper">
+    <h2 class="section-title"><i class="fa-solid fa-calendar-days"></i> Friday Schedule 2026</h2>
+    <div class="schedule-grid" id="schedule-grid"></div>
+</div>
+
+<div class="attendance-wrapper" id="attendance-section">
+    <h2 class="section-title"><i class="fa-solid fa-clipboard-list"></i> Session Attendance</h2>
+    <div class="attendance-box">
+        <div class="attendance-header">
+            <h3><i class="fa-solid fa-users-check"></i> Mark who showed up</h3>
+            <div>
+                <div class="session-select-label">Select session</div>
+                <select class="session-select" id="att-session-select"></select>
+            </div>
+        </div>
+        <div class="player-checklist" id="player-checklist"></div>
+        <div class="attendance-footer">
+            <div class="attendance-count">Present: <span id="att-count">0</span> / 12</div>
+            <span class="save-msg" id="save-msg"><i class="fa-solid fa-check"></i> Saved!</span>
+            <button class="save-btn" onclick="saveAttendance()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+        </div>
+        <div class="attendance-stats-title"><i class="fa-solid fa-chart-bar"></i>&nbsp; Overall Participation</div>
+        <div id="att-summary"></div>
+    </div>
+</div>
+
+<div class="attendance-wrapper" id="squad-section">
+    <h2 class="section-title"><i class="fa-solid fa-people-group"></i> Weekly Match Squads</h2>
+    <div class="attendance-box">
+        <div class="attendance-header">
+            <h3><i class="fa-solid fa-shuffle"></i> 6v6 Team Generator</h3>
+            <div>
+                <div class="session-select-label">Select session</div>
+                <select class="session-select" id="squad-session-select"></select>
+            </div>
+        </div>
+        <div id="squad-content">
+            </div>
+    </div>
+</div>
+
+<div class="roster-wrapper">
+<h2 class="section-title"><i class="fa-solid fa-shirt"></i> The Squad</h2>
+<main class="roster-grid">
+
+    <div class="card gk-legend">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">GK</div>
+                <div class="player-number">#01</div>
+                <div class="player-img-container"><img src="pic1.jpeg" alt="Legend Goalkeeper" class="player-img"></div>
+                <h2 class="player-name">Pratyush Raj Shrestha</h2>
+                <p class="player-role"><i class="fa-solid fa-crown"></i> Special Legend Keeper</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Saves more shots than he saves files. The true defender of our work-life balance."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-bolt"></i> Reflexes</span><span class="stat-value">99%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:99%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-shield-halved"></i> Clean Sheets</span><span class="stat-value">90%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:90%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card gk">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">GK</div>
+                <div class="player-number">#02</div>
+                <div class="player-img-container"><img src="pic2.jpeg" alt="GK #02" class="player-img"></div>
+                <h2 class="player-name">Manoj Marasini</h2>
+                <p class="player-role"><i class="fa-solid fa-hands"></i> Goalkeeper</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Only volunteers to play in goal so he doesn't actually have to run."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-hands"></i> Saves</span><span class="stat-value">78%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:78%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-paper-plane"></i> Distribution</span><span class="stat-value">88%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:88%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">DEF</div>
+                <div class="player-number">#03</div>
+                <div class="player-img-container"><img src="pic3.jpeg" alt="Defender #03" class="player-img"></div>
+                <h2 class="player-name">Raju Mahato</h2>
+                <p class="player-role"><i class="fa-solid fa-user-shield"></i> Defender</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Treats opposing attackers like uninvited calendar invites: instant block."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-shoe-prints"></i> Tackles</span><span class="stat-value">82%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:82%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-hand-stop"></i> Interceptions</span><span class="stat-value">70%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">DEF</div>
+                <div class="player-number">#04</div>
+                <div class="player-img-container"><img src="pic4.jpeg" alt="Defender #04" class="player-img"></div>
+                <h2 class="player-name">Ravi Sundar Bajracharya</h2>
+                <p class="player-role"><i class="fa-solid fa-user-shield"></i> Defender</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Tackles harder on the pitch than Feed delivery vans."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-ban"></i> Clearances</span><span class="stat-value">85%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:85%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-jet-fighter"></i> Pace</span><span class="stat-value">82%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:82%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">MID</div>
+                <div class="player-number">#05</div>
+                <div class="player-img-container"><img src="pic5.jpeg" alt="Midfielder #05" class="player-img"></div>
+                <h2 class="player-name">Manjil Basnet</h2>
+                <p class="player-role"><i class="fa-solid fa-route"></i> Midfielder</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Controls the midfield better than he controls the orders in the office."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-share-nodes"></i> Passing</span><span class="stat-value">94%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:94%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-eye"></i> Vision</span><span class="stat-value">89%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:89%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">MID</div>
+                <div class="player-number">#06</div>
+                <div class="player-img-container"><img src="pic6.jpeg" alt="Midfielder #06" class="player-img"></div>
+                <h2 class="player-name">Bimal Bhetwal</h2>
+                <p class="player-role"><i class="fa-solid fa-route"></i> Midfielder</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Runs on 90% Xtreme and 10% on cigarette for the team."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-battery-full"></i> Stamina</span><span class="stat-value">95%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:95%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-handshake"></i> Assists</span><span class="stat-value">80%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:80%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">MID</div>
+                <div class="player-number">#07</div>
+                <div class="player-img-container"><img src="pic7.jpeg" alt="Midfielder #07" class="player-img"></div>
+                <h2 class="player-name">Gopindra Dhami</h2>
+                <p class="player-role"><i class="fa-solid fa-route"></i> Midfielder</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Always looking for the goal, mostly so someone else has to provide the assist."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-shoe-prints"></i> Dribbling</span><span class="stat-value">88%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:88%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-bullseye"></i> Shot Power</span><span class="stat-value">75%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:75%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">FWD</div>
+                <div class="player-number">#08</div>
+                <div class="player-img-container"><img src="pic8.jpeg" alt="Forward #08" class="player-img"></div>
+                <h2 class="player-name">Sanju Pradhan</h2>
+                <p class="player-role"><i class="fa-solid fa-bullseye"></i> Forward</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Celebrates goals like he just became a gymnast."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-futbol"></i> Goals</span><span class="stat-value">95%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:95%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-bullseye"></i> Finishing</span><span class="stat-value">90%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:90%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">FWD</div>
+                <div class="player-number">#09</div>
+                <div class="player-img-container"><img src="pic9.jpeg" alt="Forward #09" class="player-img"></div>
+                <h2 class="player-name">Saurav Luitel</h2>
+                <p class="player-role"><i class="fa-solid fa-bullseye"></i> Forward</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Spends more time fixing his hair than tracking back on defense."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-person-running"></i> Agility</span><span class="stat-value">93%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:93%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-gauge-high"></i> Sprint Speed</span><span class="stat-value">96%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:96%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">FWD</div>
+                <div class="player-number">#10</div>
+                <div class="player-img-container"><img src="pic10.jpeg" alt="Forward #10" class="player-img"></div>
+                <h2 class="player-name">Nischal Guragain</h2>
+                <p class="player-role"><i class="fa-solid fa-bullseye"></i> Forward</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"The only thing faster than his sprint speed is his exit at exactly 5:30 PM."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Skill Moves</span><span class="stat-value">85%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:85%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-stopwatch"></i> Reactions</span><span class="stat-value">88%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:88%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">FWD</div>
+                <div class="player-number">#11</div>
+                <div class="player-img-container"><img src="pic11.jpeg" alt="FWD #11" class="player-img"></div>
+                <h2 class="player-name">Sanket Pokharel</h2>
+                <p class="player-role"><i class="fa-solid fa-hands"></i> Center Forward</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"You've been offside so many times the linesman is starting to charge you rent."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-person-running"></i> Agility</span><span class="stat-value">91%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:91%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-eye"></i> Vision</span><span class="stat-value">65%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:65%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="player-position-badge">DEF</div>
+                <div class="player-number">#12</div>
+                <div class="player-img-container"><img src="sanjeev.jpeg" alt="Defender #12" class="player-img"></div>
+                <h2 class="player-name">Sanjeev Sapkota</h2>
+                <p class="player-role"><i class="fa-solid fa-arrows-spin"></i> Utility Def</p>
+            </div>
+            <div class="card-back">
+                <h3 class="card-back-header"><i class="fa-solid fa-id-badge"></i> Player Profile</h3>
+                <div class="banter-text">"Got a VIP ticket to stand on the pitch and watch the rest of us defend."</div>
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-arrows-spin"></i> Versatility</span><span class="stat-value">99%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:99%"></div></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label-container"><span class="stat-label"><i class="fa-solid fa-face-smile"></i> Team Morale</span><span class="stat-value">100%</span></div>
+                        <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:100%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</div>
+
+<footer>
+    <div class="gold-divider" style="max-width:200px;margin:0 auto 1.2rem"><i class="fa-solid fa-futbol"></i></div>
+    <p>Nimbus Futsal Legends &nbsp;·&nbsp; <span class="gold">Every Friday at 6:00 PM</span> &nbsp;·&nbsp; Corporate Division 2026</p>
+</footer>
+<div class="bottom-stripe"></div>
+
+<script>
+    const PLAYERS = [
+        { id:1,  name:'Pratyush Raj Shrestha',  pos:'GK'  },
+        { id:2,  name:'Manoj Marasini',          pos:'GK'  },
+        { id:3,  name:'Raju Mahato',             pos:'DEF' },
+        { id:4,  name:'Ravi Sundar Bajracharya', pos:'DEF' },
+        { id:5,  name:'Manjil Basnet',           pos:'MID' },
+        { id:6,  name:'Bimal Bhetwal',           pos:'MID' },
+        { id:7,  name:'Gopindra Dhami',          pos:'MID' },
+        { id:8,  name:'Sanju Pradhan',           pos:'FWD' },
+        { id:9,  name:'Saurav Luitel',           pos:'FWD' },
+        { id:10, name:'Nischal Guragain',        pos:'FWD' },
+        { id:11, name:'Sanket Pokharel',         pos:'FWD' },
+        { id:12, name:'Sanjeev Sapkota',         pos:'DEF' },
+    ];
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function getFridays(startStr, count) {
+        const days = [];
+        let d = new Date(startStr + 'T18:00:00');
+        while (d.getDay() !== 5) d.setDate(d.getDate() + 1);
+        for (let i = 0; i < count; i++) { days.push(new Date(d)); d.setDate(d.getDate() + 7); }
+        return days;
+    }
+
+    const SESSIONS = getFridays('2026-04-10', 20);
+    const SESSION_KEYS = SESSIONS.map(d => d.toISOString().slice(0,10));
+
+    function loadAttendance(key) { try { return JSON.parse(localStorage.getItem('att_'+key)||'[]'); } catch { return []; } }
+    function saveAttendanceData(key, arr) { localStorage.setItem('att_'+key, JSON.stringify(arr)); }
+
+    // SQUAD LocalStorage Functions
+    function loadSquads(key) { try { return JSON.parse(localStorage.getItem('squads_'+key)); } catch { return null; } }
+    function saveSquads(key, squads) { localStorage.setItem('squads_'+key, JSON.stringify(squads)); }
+
+    function updateCountdown() {
+        const now = new Date();
+        let next = null;
+        for (const s of SESSIONS) { if (s > now) { next = s; break; } }
+        if (!next) { document.getElementById('next-session-date').textContent = 'Season complete!'; return; }
+        const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        document.getElementById('next-session-date').innerHTML =
+            `<span class="gold">${dayNames[next.getDay()]}</span>, ${next.getDate()} ${MONTHS[next.getMonth()]} 2026 &nbsp;·&nbsp; 6:00 PM`;
+        const diff = next - now;
+        document.getElementById('cd-days').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+        document.getElementById('cd-hrs').textContent  = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+        document.getElementById('cd-min').textContent  = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+        document.getElementById('cd-sec').textContent  = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const select = document.getElementById('att-session-select');
+    const squadSelect = document.getElementById('squad-session-select');
+    
+    // Populate dropdowns
+    SESSIONS.forEach((s,i) => {
+        const text = `Session ${i+1} — ${s.getDate()} ${MONTHS[s.getMonth()]}`;
+        
+        const opt1 = document.createElement('option');
+        opt1.value = SESSION_KEYS[i];
+        opt1.textContent = text;
+        select.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = SESSION_KEYS[i];
+        opt2.textContent = text;
+        squadSelect.appendChild(opt2);
+    });
+
+    const now = new Date();
+    let defaultIdx = 0;
+    for (let i = 0; i < SESSIONS.length; i++) { if (SESSIONS[i] <= now) defaultIdx = i; }
+    select.selectedIndex = defaultIdx;
+    squadSelect.selectedIndex = defaultIdx;
+
+    // Draw Schedule Grid
+    const grid = document.getElementById('schedule-grid');
+    SESSIONS.forEach((s, i) => {
+        const key = SESSION_KEYS[i];
+        const isPast = s < now;
+        const isNext = !isPast && SESSIONS.slice(0,i).every(x => x < now);
+        const att = loadAttendance(key);
+        
+        const card = document.createElement('div');
+        card.className = 'session-card'+(isPast?' past':'')+(isNext?' next':'');
+        card.innerHTML = `<div class="session-num">Session ${i+1}</div><div class="session-day">Friday</div><div class="session-date-str">${s.getDate()} ${MONTHS[s.getMonth()]} 2026</div><div class="session-time"><i class="fa-solid fa-clock"></i> 6:00 PM &nbsp;·&nbsp; ${att.length>0?att.length+' players':'—'}</div>`;
+        
+        // CLICK TO JUMP TO DATE
+        card.addEventListener('click', () => {
+            select.value = key;
+            squadSelect.value = key;
+            renderChecklist(key);
+            renderSquads(key);
+            document.getElementById('squad-section').scrollIntoView();
+        });
+
+        grid.appendChild(card);
+    });
+
+    // ATTENDANCE LOGIC
+    function renderChecklist(sessionKey) {
+        const checked = loadAttendance(sessionKey);
+        const container = document.getElementById('player-checklist');
+        container.innerHTML = '';
+        PLAYERS.forEach(p => {
+            const isChecked = checked.includes(p.id);
+            const item = document.createElement('div');
+            item.className = 'player-check-item'+(isChecked?' checked':'');
+            item.dataset.id = p.id;
+            item.innerHTML = `<div class="check-box"><i class="fa-solid fa-check"></i></div><span class="check-name">${p.name}</span><span class="check-pos">${p.pos}</span>`;
+            item.addEventListener('click', () => { item.classList.toggle('checked'); updateCount(); });
+            container.appendChild(item);
+        });
+        updateCount();
+    }
+
+    function updateCount() { document.getElementById('att-count').textContent = document.querySelectorAll('.player-check-item.checked').length; }
+
+    function saveAttendance() {
+        const key = select.value;
+        const present = [];
+        document.querySelectorAll('.player-check-item.checked').forEach(el => present.push(parseInt(el.dataset.id)));
+        saveAttendanceData(key, present);
+        renderSummary();
+        document.querySelectorAll('.session-card .session-time').forEach((el, i) => {
+            const att = loadAttendance(SESSION_KEYS[i]);
+            el.innerHTML = `<i class="fa-solid fa-clock"></i> 6:00 PM &nbsp;·&nbsp; ${att.length>0?att.length+' players':'—'}`;
+        });
+        const msg = document.getElementById('save-msg');
+        msg.classList.add('show');
+        setTimeout(() => msg.classList.remove('show'), 2000);
+    }
+
+    function renderSummary() {
+        const totalSessions = SESSION_KEYS.filter(k => { const d = new Date(k+'T18:00:00'); return d<=now||loadAttendance(k).length>0; }).length||1;
+        const summary = document.getElementById('att-summary');
+        summary.innerHTML = '';
+        PLAYERS.forEach(p => {
+            let count = 0;
+            SESSION_KEYS.forEach(k => { if (loadAttendance(k).includes(p.id)) count++; });
+            const pct = Math.round((count/totalSessions)*100);
+            const row = document.createElement('div');
+            row.className = 'att-stat-row';
+            row.innerHTML = `<span class="att-name">${p.name}</span><div class="att-bar-bg"><div class="att-bar-fill" style="width:${pct}%"></div></div><span class="att-pct">${count}/${totalSessions}</span>`;
+            summary.appendChild(row);
+        });
+    }
+
+    // SQUAD GENERATOR LOGIC
+    function generateSquads() {
+        const key = squadSelect.value;
+        let shuffled = [...PLAYERS].sort(() => 0.5 - Math.random());
+        const teamA = shuffled.slice(0, 6);
+        const teamB = shuffled.slice(6, 12);
+        
+        saveSquads(key, { teamA, teamB });
+        renderSquads(key);
+    }
+
+    function clearSquads() {
+        const key = squadSelect.value;
+        localStorage.removeItem('squads_' + key);
+        renderSquads(key);
+    }
+
+    function renderSquads(key) {
+        const squads = loadSquads(key);
+        const container = document.getElementById('squad-content');
+        
+        if (squads) {
+            container.innerHTML = `
+                <div class="locked-badge"><i class="fa-solid fa-lock"></i> Squads Locked for this Session</div>
+                <div class="squad-teams-container">
+                    <div class="team-col">
+                        <div class="team-title">Team A</div>
+                        <ul class="team-player-list">
+                            ${squads.teamA.map(p => `
+                                <li class="team-player-item"><span>${p.name}</span> <span class="team-player-pos">${p.pos}</span></li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="team-col">
+                        <div class="team-title">Team B</div>
+                        <ul class="team-player-list">
+                            ${squads.teamB.map(p => `
+                                <li class="team-player-item"><span>${p.name}</span> <span class="team-player-pos">${p.pos}</span></li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+                <div style="text-align: right; margin-top: 10px;">
+                    <button class="save-btn" style="background: transparent; border: 1px solid var(--muted); color: var(--silver); font-size: 0.8rem;" onclick="clearSquads()">
+                        <i class="fa-solid fa-unlock"></i> Unlock & Reset
+                    </button>
+                </div>
+            `;
+        } else {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 2.5rem 0;">
+                    <p style="color: var(--muted); margin-bottom: 1.5rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; letter-spacing: 1px;">Ready to split the squad for this session?</p>
+                    <button class="save-btn" style="padding: 12px 30px; font-size: 1.1rem;" onclick="generateSquads()">
+                        <i class="fa-solid fa-dice"></i> Generate 6v6 Teams
+                    </button>
+                </div>
+            `;
+        }
+    }
+
+    // Event Listeners
+    select.addEventListener('change', () => renderChecklist(select.value));
+    squadSelect.addEventListener('change', () => renderSquads(squadSelect.value));
+
+    // Initial Renders
+    renderChecklist(select.value);
+    renderSummary();
+    renderSquads(squadSelect.value);
+</script>
+</body>
+</html>
